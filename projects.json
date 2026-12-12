@@ -67,7 +67,7 @@
       "diagram_label": "Illustrative forecasting concept",
       "images": [
         {"file" : "flighttube.png", "caption" : "A flight tube showing the nominal route, observed flown path, and the future trajectory uncertainty envelope tube."}
-        ,"onesecond.png", "altitude.png", "arrival.png"
+        ,"onesecond.png", "errormeasuement.png", "R0flighttest.png"
       ],
       "sections": [
         {
@@ -79,28 +79,34 @@
         {
           "heading": "My contribution",
           "body": [
-            "I develop the Python workflow connecting filed routes, aircraft-performance modeling, and observed flight tracks. My work includes investigating NASA Sherlock data, preparing trajectory comparisons, and developing the nominal forecast that will serve as the reference for learning flight-path deviations."
-          ]
+            "I develop the data and modeling workflow connecting filed flight plans, aircraft-performance models, atmospheric conditions, and observed flight tracks. My work focuses on establishing a physically meaningful reference trajectory and characterizing the deviations that a probabilistic forecasting model must capture.",
+            "I investigated the operational and environmental mechanisms behind trajectory deviations, including air traffic control instructions, aircraft performance limitations, convective weather, turbulence, and cruise-level winds. From this research, I prioritized three atmospheric inputs for the single-aircraft model: thunderstorm location and severity, horizontal wind, and turbulence intensity.",
+            "I identified and evaluated historical meteorological datasets, including NOAA HRRR and MRMS products and Iowa Environmental Mesonet aviation weather advisories, and developed proposed methods for extracting spatially and temporally aligned weather features from these sources."
+        ]
         },
         {
           "heading": "Modeling approach",
           "body": [
             "The current baseline combines filed waypoints and published departure and arrival procedures with pyBADA aircraft-performance calculations. It advances the aircraft state at one-second intervals using lateral guidance, speed schedules, and climb, cruise, and descent logic.",
-            "A bisection search identifies the latest top of descent that satisfies the modeled altitude and speed constraints. This establishes a physics-based reference before adding learned corrections. The current flight’s observed track is kept out of the forecast inputs and used for comparison."
+            "A bisection search identifies the latest top of descent that satisfies the modeled altitude and speed constraints. This establishes a physics-based reference before adding learned corrections. The current flight’s observed track is kept out of the forecast inputs and used for comparison.",
+            "The first probabilistic baseline, R0, samples 50 historical residual curves from similar flights based on origin, destination, and aircraft performance class. These residuals are mapped onto the nominal trajectory by flight phase, producing an ensemble of plausible trajectories and corresponding uncertainty ranges."
           ]
         },
         {
           "heading": "Current results",
           "body": [
-            "The initial single-flight demonstration produced a nominal trajectory and passed all nine reported fix checks within the specified tolerances of 100 ft and 1 kt. The descent search converged in 13 trial descents; two constraint checks had narrow remaining margins.",
-            "Comparing the nominal profile with the recorded flight revealed differences in routing and cruise altitude. This is a baseline demonstration, not a validated prediction-accuracy result: it uses no wind, standard-atmosphere assumptions, and BADA demonstration coefficients, and ends at the last arrival fix before the runway branch."
+          "The initial physics-based demonstration satisfied all nine reported departure and arrival fix checks within tolerances of 100 ft and 1 kt, with the top-of-descent search converging in 13 trial descents.",
+          "The forecasting pipeline has since expanded to batch processing across 28 days of historical flights passing through Boston Center airspace. The R0 baseline uses a library of 12,984 training flights and has been evaluated on 3,155 held-out flights across five independent test days.",
+          "For a representative Orlando-to-Boston test flight, the model generated 50 plausible trajectories, producing a central 90% sampled arrival-time range of 110 to 119 minutes at the final forecast waypoint.",
+          "Preliminary uncertainty evaluation shows that cross-track and timing prediction bands are slightly underconfident in their coverage, while altitude coverage exhibits a counting effect associated with level flight."
           ]
         },
         {
           "heading": "Next steps",
           "body": [
-            "I am extending the workflow toward forecast-wind inputs and multi-flight residual datasets. The next modeling stage will learn probabilistic corrections to the nominal trajectory and evaluate whether predicted uncertainty matches observed errors. Multi-aircraft interactions and rolling forecasts are deferred extensions."
-          ]
+          "I am investigating methods for incorporating atmospheric hazards into the residual prediction model, including extracting convective cell geometry from radar reflectivity, identifying turbulence regions from aviation weather advisories, and resolving forecast winds into along-track and cross-track components.",
+          "The next modeling stage will move beyond historical residual sampling toward learned probability distributions conditioned on atmospheric conditions, aircraft characteristics, and operational context. Physical constraints and statistical calibration will be incorporated to improve the reliability of sampled trajectories and their uncertainty estimates.",
+          "Future extensions will model shared environmental uncertainties and interactions between neighboring aircraft, enabling joint trajectory forecasting and probabilistic conflict assessment."          ]
         }
       ]
     },
@@ -110,16 +116,16 @@
       "id": "space-mining",
       "title": "Lunabotics Rover Dust Chute",
       "group": "featured",
-      "summary": "Owning the design and development of a dust chute for the collection subsystem of a lunar rover, as part of the Cardinal Space Mining team.",
+      "summary": "Leading the design and development of a dust chute for the collection subsystem of a lunar rover, as part of the Cardinal Space Mining team.",
       "role": "Collections sub-team, Cardinal Space Mining; design lead for the dust chute",
       "status": "In progress; in design stage",
       "dates": "Current",
       "tools": "SolidWorks CAD, ANSYS FEA, Milling, 3D printing",
       "diagram": "assets/diagrams/space-mining.svg",
-      "diagram_label": "Illustrative diagram, not project hardware",
+      "diagram_label": "Illustrative diagram",
       "images": [
-        {"file": "space-mining-main.jpg", "caption": "CAD Rendering of the previous year's robot; design starting point"},
-        {"file": "dustcover.png", "caption": "New preliminary dust chute for the lunar rover collection subsystem."},
+        {"file": "space-mining-main.jpg", "caption": "CAD Rendering of the LANCE III rover."},
+        {"file": "dustcover.png", "caption": "New dust chute design for the lunar rover collection subsystem."},
         {"file": "tradestudy.png", "caption": "Trade study slide from the preliminary design review showing the considered dust chute designs."}
       ],
       "sections": [
@@ -151,7 +157,8 @@
             "- It needs to be compatible with the rest of the robot, attatching properly to the frame and giving ample room for the LiDAR sensor.",
             "- Weight should be reduced as much as possible",
             "",
-            "Following these constraints, we landed on a curved-top polycarbonate chute with rigid side walls. The polycarbonate will be far more resistant to damage from impacts without reducing it's effectiveness as a dust cover or causing the system to go it's over weight limits. The design will allow for non-lethal failure in the event of extreme forces. Support frames will also be added to add rigidity."
+            "Following these constraints, we decdied to reshape the geometry of the chute, increasing increasing the frame reinforcement by 200% while decreasing the material close to the moving buckets.",
+            "Increasing the fabric-belt clearence will allow the chute to better handle edge cases without reducing it's effectiveness as a dust cover or causing the system to go it's over weight limits. The design will allow for non-lethal failure in the event of extreme forces."
           ]
         },
         {

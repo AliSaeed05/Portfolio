@@ -191,11 +191,12 @@ def site_slot(name, alt, label):
 
 
 def main():
+    print("building")
     with open(os.path.join(ROOT, "projects.json"), encoding="utf-8") as f:
         data = json.load(f)
     site = data.get("site", {})
     projects = [p for p in data["projects"] if not p.get("hidden")]
-
+    print("chk1")
     seen = set()
     for p in projects:
         for key in ("id", "title"):
@@ -206,7 +207,7 @@ def main():
         if p["id"] in seen:
             sys.exit(f"ERROR: duplicate id '{p['id']}'")
         seen.add(p["id"])
-
+    print("chk2")
     feat = [p for p in projects if p.get("group", "featured") == "featured"]
     supp = [p for p in projects if p.get("group") == "supporting"]
     parts = ""
@@ -215,6 +216,7 @@ def main():
     if supp:
         parts += '<h3 class="group">Supporting projects</h3>' + "".join(project_html(p) for p in supp)
 
+    print("chk3")
     with open(os.path.join(ROOT, "index.template.html"), encoding="utf-8") as f:
         t = f.read()
     t = (
@@ -223,6 +225,7 @@ def main():
         .replace("{{HERO_SLOT}}", site_slot("hero", site.get("hero_alt", ""), "Hero photo"))
         .replace("{{ABOUT_SLOT}}", site_slot("about", site.get("about_alt", ""), "Portrait or workspace photo"))
     )
+    print("chk4")
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(t)
     print(f"Built index.html with {len(projects)} projects ({len(feat)} featured, {len(supp)} supporting).")
