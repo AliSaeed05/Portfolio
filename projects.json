@@ -124,7 +124,7 @@
       "diagram": "assets/diagrams/space-mining.svg",
       "diagram_label": "Illustrative diagram",
       "images": [
-        {"file": "space-mining-main.jpg", "caption": "CAD Rendering of the LANCE III rover."},
+        {"file": "space-mining-main.png", "caption": "CAD Rendering of the LANCE III rover."},
         {"file": "dustcover.png", "caption": "New dust chute design for the lunar rover collection subsystem."},
         {"file": "tradestudy.png", "caption": "Trade study slide from the preliminary design review showing the considered dust chute designs."}
       ],
